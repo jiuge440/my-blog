@@ -64,9 +64,10 @@ function layout(title, body) {
       <a class="site-title" href="/">${esc(SITE.title)}</a>
       <nav class="site-nav">
         <a href="/">首页</a>
-        <a href="/posts/">文章</a>
-        <a href="/tags/">标签</a>
-        <a href="/search/">搜索</a>
+        <a href="/tags/%E9%80%89%E8%B4%AD%E6%8C%87%E5%8D%97/">选购指南</a>
+        <a href="/tags/%E5%BC%80%E7%AE%B1%E8%AF%84%E6%B5%8B/">开箱评测</a>
+        <a href="/tags/%E5%AF%B9%E6%AF%94%E6%A8%AA%E8%AF%84/">对比横评</a>
+        <a href="/tags/%E4%BD%BF%E7%94%A8%E6%8A%80%E5%B7%A7/">使用技巧</a>
         <a href="/about/">关于</a>
       </nav>
     </div>
@@ -77,7 +78,7 @@ ${body}
   <footer class="site-footer">
     <div class="container footer-inner">
       <span>© ${new Date().getFullYear()} ${esc(SITE.author)}</span>
-      <span><a href="/index.xml">RSS 订阅</a></span>
+      <span class="footer-links"><a href="/search/">搜索</a><a href="/tags/">全部标签</a><a href="/posts/">所有文章</a><a href="/index.xml">RSS</a></span>
     </div>
   </footer>
 </body>
@@ -131,11 +132,22 @@ function build() {
   copyDir(STATIC, PUBLIC);
 
   // 首页
-  write('index.html', layout('', `    <div class="hero"><h1>${esc(SITE.description)}</h1></div>
+  const hero = `    <div class="hero">
+      <h1>${esc(SITE.title)}</h1>
+      <p class="hero-sub">${esc(SITE.description)}。用真实体验帮你把钱花在刀刃上。</p>
+      <div class="hero-cats">
+        <a href="/tags/%E9%80%89%E8%B4%AD%E6%8C%87%E5%8D%97/">选购指南</a>
+        <a href="/tags/%E5%BC%80%E7%AE%B1%E8%AF%84%E6%B5%8B/">开箱评测</a>
+        <a href="/tags/%E5%AF%B9%E6%AF%94%E6%A8%AA%E8%AF%84/">对比横评</a>
+        <a href="/tags/%E4%BD%BF%E7%94%A8%E6%8A%80%E5%B7%A7/">使用技巧</a>
+      </div>
+    </div>
+    <div class="section-title">最新文章</div>
     <div class="post-list">
 ${posts.slice(0, 5).map(postItem).join('\n')}
     </div>
-    <p class="more-link"><a href="/posts/">查看全部文章 →</a></p>`));
+    <p class="more-link"><a href="/posts/">查看全部文章 →</a></p>`;
+  write('index.html', layout('', hero));
 
   // 文章列表页
   write('posts/index.html', layout('文章', `    <header class="page-header"><h1>文章</h1></header>

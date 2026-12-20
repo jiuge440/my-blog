@@ -23,6 +23,49 @@ function esc(s = '') {
   return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 
+// 把文章里的简单短代码变成图片 / 视频 / 购买按钮，再用 marked 渲染 Markdown
+// 支持：@video(地址)、@image(地址 | 说明)、@buy(文字 | 链接)
+function renderMarkdown(content) {
+  // 先把代码块 / 行内代码藏起来，避免教程里的示例文字被当成短代码执行
+  const stash = [];
+  const masked = content.replace(/```[\s\S]*?```|`[^`\n]*`/g, m => {
+    stash.push(m);
+    return `\u0000STASH${stash.length - 1}\u0000`;
+  });
+  const expanded = masked.replace(/@(video|image|buy)\(([^)]*)\)/g, (_, kind, raw) => {
+    const parts = raw.split('|').map(s => s.trim());
+    const src = parts[0];
+    if (!src) return '';
+
+    if (kind === 'video') {
+      // 哔哩哔哩：自动取出 BV 号，换成播放器嵌入
+      const bv = src.match(/bilibili\.com\/video\/(BV[0-9A-Za-z]+)/);
+      if (bv) {
+        return `\n\n<div class="video-embed"><iframe src="https://player.bilibili.com/player.html?bvid=${bv[1]}&amp;page=1&amp;high_quality=1" title="视频" scrolling="no" frameborder="0" allowfullscreen="true" loading="lazy"></iframe></div>\n\n`;
+      }
+      // YouTube / 短链接
+      const yt = src.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([\w-]+)/);
+      if (yt) {
+        return `\n\n<div class="video-embed"><iframe src="https://www.youtube.com/embed/${yt[1]}" title="视频" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>\n\n`;
+      }
+      // 其余一律当作视频文件（本地 /videos/xxx.mp4 或外链 .mp4）
+      return `\n\n<video class="post-video" controls preload="metadata" src="${esc(src)}">您的浏览器不支持视频播放，<a href="${esc(src)}">点此打开视频</a>。</video>\n\n`;
+    }
+
+    if (kind === 'image') {
+      const caption = parts[1] || '';
+      return `\n\n<figure class="post-figure"><img src="${esc(src)}" alt="${esc(caption)}" loading="lazy">${caption ? `<figcaption>${esc(caption)}</figcaption>` : ''}</figure>\n\n`;
+    }
+
+    // @buy(文字 | 链接)
+    const label = parts[1] ? src : '前往购买';
+    const url = parts[1] ? parts[1] : src;
+    return `<a class="buy-link" href="${esc(url)}" target="_blank" rel="nofollow noopener">${esc(label)} →</a>`;
+  });
+  const prepared = expanded.replace(/\u0000STASH(\d+)\u0000/g, (_, i) => stash[Number(i)]);
+  return marked.parse(prepared);
+}
+
 // 读取所有文章，按日期倒序
 function loadPosts() {
   const dir = path.join(CONTENT, 'posts');
@@ -34,7 +77,7 @@ function loadPosts() {
       const { data, content } = matter(raw);
       const slug = file.replace(/\.md$/, '');
       const date = data.date ? new Date(data.date) : new Date();
-      const html = marked.parse(content);
+      const html = renderMarkdown(content);
       const plain = content.replace(/[#*`>\-\[\]()!]/g, ' ').replace(/\s+/g, ' ').trim();
       return {
         slug, title: data.title || slug, date, tags: data.tags || [],
@@ -204,7 +247,7 @@ ${list.map(postItem).join('\n')}
     write('about/index.html', layout('关于', `    <article class="post">
       <header class="post-header"><h1>关于</h1></header>
       <div class="post-content">
-${marked.parse(content)}
+${renderMarkdown(content)}
       </div>
     </article>`));
   }

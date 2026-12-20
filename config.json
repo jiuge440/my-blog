@@ -1,0 +1,18 @@
+{
+  "title": "我的博客",
+  "description": "一个安静写字的地方",
+  "author": "我",
+  "baseURL": "https://example.com/",
+
+  "giscus": {
+    "repo": "",
+    "repoId": "",
+    "category": "Comments",
+    "categoryId": "",
+    "mapping": "pathname"
+  },
+
+  "analytics": {
+    "token": ""
+  }
+}

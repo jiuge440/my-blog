@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="数码测评配图示例：蓝牙耳机选购三要素">
+  <rect width="1200" height="675" fill="#f6f8fa"/>
+  <rect x="0" y="0" width="1200" height="8" fill="#1f2328"/>
+  <text x="72" y="96" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="38" font-weight="700" fill="#1f2328">测评配图示意</text>
+  <text x="72" y="140" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#656d76">把图片放进 static/images，文章里写一行 ![]() 就能显示</text>
+
+  <!-- 中央耳机线稿 -->
+  <g transform="translate(600,370)" fill="none" stroke="#1f2328" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M-190 40 A190 190 0 0 1 190 40"/>
+    <rect x="-238" y="30" width="96" height="150" rx="34" fill="#ffffff"/>
+    <rect x="142" y="30" width="96" height="150" rx="34" fill="#ffffff"/>
+    <path d="M-190 40 v-14 M190 40 v-14"/>
+  </g>
+
+  <!-- 三个要点 -->
+  <g font-family="PingFang SC, Microsoft YaHei, sans-serif">
+    <rect x="72" y="500" width="320" height="110" rx="14" fill="#ffffff" stroke="#e6e9ec" stroke-width="2"/>
+    <text x="100" y="546" font-size="22" font-weight="600" fill="#1f2328">① 使用场景</text>
+    <text x="100" y="582" font-size="18" fill="#656d76">通勤降噪 / 运动 / 听歌</text>
+
+    <rect x="440" y="500" width="320" height="110" rx="14" fill="#ffffff" stroke="#e6e9ec" stroke-width="2"/>
+    <text x="468" y="546" font-size="22" font-weight="600" fill="#1f2328">② 佩戴适配</text>
+    <text x="468" y="582" font-size="18" fill="#656d76">入耳式 / 半入耳</text>
+
+    <rect x="808" y="500" width="320" height="110" rx="14" fill="#ffffff" stroke="#e6e9ec" stroke-width="2"/>
+    <text x="836" y="546" font-size="22" font-weight="600" fill="#1f2328">③ 预算区间</text>
+    <text x="836" y="582" font-size="18" fill="#656d76">500 / 1000 / 2000 元</text>
+  </g>
+</svg>

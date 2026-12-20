@@ -1,8 +1,8 @@
 {
-  "title": "我的博客",
-  "description": "一个安静写字的地方",
-  "author": "我",
-  "baseURL": "https://example.com/",
+  "title": "乐淘数码测评",
+  "description": "客观、实用的数码产品测评与选购指南",
+  "author": "乐淘数码",
+  "baseURL": "https://my-blog-eao.pages.dev/",
 
   "giscus": {
     "repo": "",

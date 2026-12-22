@@ -95,7 +95,7 @@ function layout(title, body) {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>${esc(title)} · ${esc(SITE.title)}</title>
+  <title>${title ? `${esc(title)} · ` : ''}${esc(SITE.title)}</title>
   <meta name="description" content="${esc(SITE.description)}">
   <link rel="stylesheet" href="/css/style.css">
   <link rel="alternate" type="application/rss+xml" title="${esc(SITE.title)}" href="/index.xml">
@@ -107,9 +107,9 @@ function layout(title, body) {
       <a class="site-title" href="/">${esc(SITE.title)}</a>
       <nav class="site-nav">
         <a href="/">首页</a>
-        <a href="/tags/%E9%80%89%E8%B4%AD%E6%8C%87%E5%8D%97/">选购指南</a>
-        <a href="/tags/%E5%BC%80%E7%AE%B1%E8%AF%84%E6%B5%8B/">开箱评测</a>
-        <a href="/tags/%E5%AF%B9%E6%AF%94%E6%A8%AA%E8%AF%84/">对比横评</a>
+        <a href="/tags/%E6%95%B0%E7%A0%81%E6%97%A5%E5%B8%B8/">数码日常</a>
+        <a href="/tags/%E5%A5%BD%E7%89%A9%E8%AE%B0%E5%BD%95/">好物记录</a>
+        <a href="/tags/%E9%80%89%E8%B4%AD%E6%80%9D%E8%B7%AF/">选购思路</a>
         <a href="/tags/%E4%BD%BF%E7%94%A8%E6%8A%80%E5%B7%A7/">使用技巧</a>
         <a href="/about/">关于</a>
       </nav>
@@ -177,11 +177,11 @@ function build() {
   // 首页
   const hero = `    <div class="hero">
       <h1>${esc(SITE.title)}</h1>
-      <p class="hero-sub">${esc(SITE.description)}。用真实体验帮你把钱花在刀刃上。</p>
+      <p class="hero-sub">${esc(SITE.description)}。不追新品，不堆参数，只写真正用得上的内容。</p>
       <div class="hero-cats">
-        <a href="/tags/%E9%80%89%E8%B4%AD%E6%8C%87%E5%8D%97/">选购指南</a>
-        <a href="/tags/%E5%BC%80%E7%AE%B1%E8%AF%84%E6%B5%8B/">开箱评测</a>
-        <a href="/tags/%E5%AF%B9%E6%AF%94%E6%A8%AA%E8%AF%84/">对比横评</a>
+        <a href="/tags/%E6%95%B0%E7%A0%81%E6%97%A5%E5%B8%B8/">数码日常</a>
+        <a href="/tags/%E5%A5%BD%E7%89%A9%E8%AE%B0%E5%BD%95/">好物记录</a>
+        <a href="/tags/%E9%80%89%E8%B4%AD%E6%80%9D%E8%B7%AF/">选购思路</a>
         <a href="/tags/%E4%BD%BF%E7%94%A8%E6%8A%80%E5%B7%A7/">使用技巧</a>
       </div>
     </div>
